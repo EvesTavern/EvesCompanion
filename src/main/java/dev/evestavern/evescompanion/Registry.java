@@ -1,4 +1,4 @@
-package dev.evestavern.cccompanion;
+package dev.evestavern.evescompanion;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -19,7 +19,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-import static dev.evestavern.cccompanion.CompanionMod.MODID;
+import static dev.evestavern.evescompanion.CompanionMod.MODID;
 
 @EventBusSubscriber
 public class Registry {

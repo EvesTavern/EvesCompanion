@@ -1,6 +1,6 @@
-package dev.evestavern.cccompanion.client.gui;
+package dev.evestavern.evescompanion.client.gui;
 
-import dev.evestavern.cccompanion.client.InitialStartScreens;
+import dev.evestavern.evescompanion.client.InitialStartScreens;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;

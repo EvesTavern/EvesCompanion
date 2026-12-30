@@ -1,4 +1,4 @@
-package dev.evestavern.cccompanion.client.gui;
+package dev.evestavern.evescompanion.client.gui;
 
 import com.wildfire.gui.screen.WardrobeBrowserScreen;
 import net.minecraft.client.gui.components.Button;

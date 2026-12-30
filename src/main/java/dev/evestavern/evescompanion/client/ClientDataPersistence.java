@@ -1,6 +1,6 @@
-package dev.evestavern.cccompanion.client;
+package dev.evestavern.evescompanion.client;
 
-import dev.evestavern.cccompanion.CompanionMod;
+import dev.evestavern.evescompanion.CompanionMod;
 import net.neoforged.fml.loading.FMLPaths;
 
 import java.nio.file.Path;

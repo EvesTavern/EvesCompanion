@@ -1,7 +1,7 @@
-package dev.evestavern.cccompanion;
+package dev.evestavern.evescompanion;
 
 import com.mojang.logging.LogUtils;
-import dev.evestavern.cccompanion.client.CompanionClient;
+import dev.evestavern.evescompanion.client.CompanionClient;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -15,7 +15,7 @@ import org.slf4j.Logger;
 
 @Mod(CompanionMod.MODID)
 public class CompanionMod {
-    public static final String MODID = "cccompanion";
+    public static final String MODID = "evescompanion";
     private static final Logger LOGGER = LogUtils.getLogger();
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.

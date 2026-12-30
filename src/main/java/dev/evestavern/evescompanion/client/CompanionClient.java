@@ -1,8 +1,8 @@
-package dev.evestavern.cccompanion.client;
+package dev.evestavern.evescompanion.client;
 
 import com.mojang.logging.LogUtils;
-import dev.evestavern.cccompanion.CompanionMod;
-import dev.evestavern.cccompanion.client.gui.InitialStartScreenBase;
+import dev.evestavern.evescompanion.CompanionMod;
+import dev.evestavern.evescompanion.client.gui.InitialStartScreenBase;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;

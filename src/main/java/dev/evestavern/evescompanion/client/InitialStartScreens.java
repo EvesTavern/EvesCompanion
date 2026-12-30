@@ -1,8 +1,8 @@
-package dev.evestavern.cccompanion.client;
+package dev.evestavern.evescompanion.client;
 
-import dev.evestavern.cccompanion.client.gui.GenderStartScreen;
-import dev.evestavern.cccompanion.client.gui.InitialStartScreenBase;
-import dev.evestavern.cccompanion.client.gui.IrisStartScreen;
+import dev.evestavern.evescompanion.client.gui.GenderStartScreen;
+import dev.evestavern.evescompanion.client.gui.InitialStartScreenBase;
+import dev.evestavern.evescompanion.client.gui.IrisStartScreen;
 
 import java.util.function.Supplier;
 

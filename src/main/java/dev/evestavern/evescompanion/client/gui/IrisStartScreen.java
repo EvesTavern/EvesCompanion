@@ -1,6 +1,6 @@
-package dev.evestavern.cccompanion.client.gui;
+package dev.evestavern.evescompanion.client.gui;
 
-import dev.evestavern.cccompanion.client.ClientConfig;
+import dev.evestavern.evescompanion.client.ClientConfig;
 import net.irisshaders.iris.Iris;
 import net.irisshaders.iris.api.v0.IrisApi;
 import net.minecraft.client.gui.components.Button;
