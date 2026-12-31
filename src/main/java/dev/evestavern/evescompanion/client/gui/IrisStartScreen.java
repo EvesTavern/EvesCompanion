@@ -18,11 +18,13 @@ public class IrisStartScreen extends InitialStartScreenBase {
         addRenderableWidget(new StringWidget(width / 2 - 75, height / 2 - 25, 150, 20, Component.literal("Shaders?"), font));
 
         addRenderableWidget(Button.builder(Component.literal("Yes"), press -> {
-            Iris.getIrisConfig().setShaderPackName(ClientConfig.DEFAULT_SHADER_PACK_TO_USE.get());
+            if (!ClientConfig.DEFAULT_SHADER_PACK_TO_USE.get().isEmpty()) // if left blank it should apply whatever has been set in iris.properties by default
+                Iris.getIrisConfig().setShaderPackName(ClientConfig.DEFAULT_SHADER_PACK_TO_USE.get());
             IrisApi.getInstance().getConfig().setShadersEnabledAndApply(true);
         }).bounds(width / 2 - 45, height / 2, 30, 20).build());
 
         addRenderableWidget(Button.builder(Component.literal("No"), press -> {
+            IrisApi.getInstance().getConfig().setShadersEnabledAndApply(false);
         }).bounds(width / 2 + 15, height / 2, 30, 20).build());
     }
 }

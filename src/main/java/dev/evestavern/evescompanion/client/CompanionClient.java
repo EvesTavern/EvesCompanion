@@ -28,11 +28,11 @@ public class CompanionClient {
 
     public static boolean InitialStartScreenShouldShow;
 
+    // ? Only called when Dist = CLIENT and should be responsible for *ANYTHING* involving the client
     public static void Init(ModContainer modContainer) {
         DefaultOptions.initialize();
         
         InitialStartScreenShouldShow = Arrays.stream(InitialStartScreens.values()).anyMatch(e -> ModList.get().isLoaded(e.getRequiredMod()));
-        InitialStartScreenShouldShow = false; // until exception fix and a proper implementation is done
         
         modContainer.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC);
     }
@@ -55,8 +55,12 @@ public class CompanionClient {
             return;
 
         if (DEBUG_KEYMAP.consumeClick()) {
-            InitialStartScreenBase.CurrentSetupStage = -1;
-            Minecraft.getInstance().setScreen(InitialStartScreenBase.getNextScreen());
+            Screen screen = InitialStartScreenBase.getNextScreen();
+            if (screen == null) { // if no setup stage remains, go back to the start
+                InitialStartScreenBase.CurrentSetupStage = -1;
+                screen = InitialStartScreenBase.getNextScreen();
+            }
+            Minecraft.getInstance().setScreen(screen);
         }
     }
 

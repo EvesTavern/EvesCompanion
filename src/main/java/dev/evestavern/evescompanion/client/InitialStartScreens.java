@@ -1,30 +1,32 @@
 package dev.evestavern.evescompanion.client;
 
-import dev.evestavern.evescompanion.client.gui.GenderStartScreen;
 import dev.evestavern.evescompanion.client.gui.InitialStartScreenBase;
-import dev.evestavern.evescompanion.client.gui.IrisStartScreen;
 
-import java.util.function.Supplier;
+import java.lang.reflect.InvocationTargetException;
 
+// ? No clue if reflection is the play here, but you cannot directly reference the class due to Exception when mod not loaded
 public enum InitialStartScreens {
-    NONE("none", null);
-    // ! these throw exceptions if mod isnt loaded, we need to figure out how to handle that properly, reflection?
-    /*GENDER("wildfire_gender", GenderStartScreen::new),
-    IRIS_SHADERS("iris", IrisStartScreen::new);*/
+    GENDER("wildfire_gender", "dev.evestavern.evescompanion.client.gui.GenderStartScreen"),
+    IRIS_SHADERS("iris", "dev.evestavern.evescompanion.client.gui.IrisStartScreen");
 
     private final String requiredMod;
-    private final Supplier<InitialStartScreenBase> constructor;
-
-    InitialStartScreens(String requiredMod, Supplier<InitialStartScreenBase> constructor) {
+    private final String screenClass;
+    
+    InitialStartScreens(String requiredMod, String screenClass) {
         this.requiredMod = requiredMod;
-        this.constructor = constructor;
+        this.screenClass = screenClass;
     }
 
     public String getRequiredMod() {
         return requiredMod;
     }
 
-    public Supplier<InitialStartScreenBase> getConstructor() {
-        return constructor;
+    public InitialStartScreenBase createScreen() {
+        try {
+            Class<?> clazz = Class.forName(screenClass);
+            return (InitialStartScreenBase)clazz.getDeclaredConstructor().newInstance();
+        } catch (ClassNotFoundException | NoSuchMethodException | InstantiationException | IllegalAccessException | InvocationTargetException e) {
+            throw new RuntimeException(e); // java what the fuck
+        }
     }
 }
