@@ -7,8 +7,10 @@ import dev.evestavern.evescompanion.client.gui.IrisStartScreen;
 import java.util.function.Supplier;
 
 public enum InitialStartScreens {
-    GENDER("wildfire_gender", GenderStartScreen::new),
-    IRIS_SHADERS("iris", IrisStartScreen::new);
+    NONE("none", null);
+    // ! these throw exceptions if mod isnt loaded, we need to figure out how to handle that properly, reflection?
+    /*GENDER("wildfire_gender", GenderStartScreen::new),
+    IRIS_SHADERS("iris", IrisStartScreen::new);*/
 
     private final String requiredMod;
     private final Supplier<InitialStartScreenBase> constructor;
