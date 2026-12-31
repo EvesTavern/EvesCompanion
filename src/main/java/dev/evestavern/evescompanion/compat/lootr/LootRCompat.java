@@ -17,7 +17,7 @@ public class LootRCompat {
     
     public static void initialize(IEventBus bus) {
         if (ModList.get().isLoaded("farmersdelight")) {
-            LootRDelight.register();
+            LootRDelight.register(bus);
         }
         
         BLOCKS.register(bus);
