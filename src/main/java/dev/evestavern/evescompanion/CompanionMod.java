@@ -2,10 +2,12 @@ package dev.evestavern.evescompanion;
 
 import com.mojang.logging.LogUtils;
 import dev.evestavern.evescompanion.client.CompanionClient;
+import dev.evestavern.evescompanion.compat.lootr.LootRCompat;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
@@ -22,7 +24,7 @@ public class CompanionMod {
     public CompanionMod(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
 
-        Registry.Register(modEventBus);
+        Registry.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (CompanionMod) to respond directly to events.
@@ -31,6 +33,9 @@ public class CompanionMod {
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         // modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        
+        if (ModList.get().isLoaded("lootr"))
+            LootRCompat.initialize(modEventBus);
 
         if (FMLEnvironment.dist == Dist.CLIENT)
             CompanionClient.Init(modContainer);

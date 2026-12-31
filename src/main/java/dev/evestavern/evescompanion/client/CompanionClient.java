@@ -29,9 +29,10 @@ public class CompanionClient {
     public static boolean InitialStartScreenShouldShow;
 
     public static void Init(ModContainer modContainer) {
-        DefaultOptions.Initialize();
+        DefaultOptions.initialize();
         
         InitialStartScreenShouldShow = Arrays.stream(InitialStartScreens.values()).anyMatch(e -> ModList.get().isLoaded(e.getRequiredMod()));
+        InitialStartScreenShouldShow = false; // until exception fix and a proper implementation is done
         
         modContainer.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC);
     }

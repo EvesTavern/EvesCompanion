@@ -45,7 +45,7 @@ public class Registry {
         output.accept(EXAMPLE_BLOCK_ITEM.get());
     }).build());
 
-    public static void Register(IEventBus bus)
+    public static void register(IEventBus bus)
     {
         Registry.BLOCKS.register(bus);
         Registry.ITEMS.register(bus);

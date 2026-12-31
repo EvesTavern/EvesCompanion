@@ -16,7 +16,7 @@ public class DefaultOptions {
             .resolve(CompanionMod.MODID)
             .resolve("defaults");
 
-    public static void Initialize() {
+    public static void initialize() {
         // make sure directory exists
         boolean mkdir = customDefaults.toFile().mkdir();
     }
