@@ -1,8 +1,9 @@
 {
-  "itemGroup.cccompanion": "Example Mod Tab",
-  "block.cccompanion.example_block": "Example Block",
-  "item.cccompanion.example_food_item": "Example Food Item",
-  "cozycritterscompanion.gui.initialstartscreen.gender.title": "Gender",
-  "cozycritterscompanion.gui.initialstartscreen.iris.title": "Iris",
-  "cozycritterscompanion.gui.initialstartscreen.skip": "Skip Setup"
+  "itemGroup.evescompanion": "Example Mod Tab",
+  "block.evescompanion.example_block": "Example Block",
+  "item.evescompanion.example_food_item": "Example Food Item",
+  "evescompanion.gui.initialstartscreen.gender.title": "Gender",
+  "evescompanion.gui.initialstartscreen.iris.title": "Iris",
+  "evescompanion.gui.initialstartscreen.skip": "Skip Setup",
+  "block.evescompanion.oak_cabinet": "Oak Cabinet (Loot)"
 }

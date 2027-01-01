@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 
 public class GenderStartScreen extends InitialStartScreenBase{
     public GenderStartScreen() {
-        super(Component.translatable("cozycritterscompanion.gui.initialstartscreen.gender.title"));
+        super(Component.translatable("evescompanion.gui.initialstartscreen.gender.title"));
     }
 
     @Override
