@@ -25,6 +25,6 @@ public class LootRDelight {
     }
     
     public static void addCabinets(BlockEntityTypeAddBlocksEvent event) {
-        event.modify(ModBlockEntityTypes.CABINET.get(), OAK_CABINET_BLOCK.get());
+        // event.modify(ModBlockEntityTypes.CABINET.get(), OAK_CABINET_BLOCK.get());
     }
 }
